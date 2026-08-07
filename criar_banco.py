@@ -30,6 +30,7 @@ CREATE TABLE Produto (
     quantidade INTEGER NOT NULL CHECK(quantidade >= 0),
     preco_unitario REAL NOT NULL CHECK(preco_unitario >= 0),
     data_cadastro  TEXT DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    categoria TEXT NOT NULL,
     id_fornecedor INTEGER NOT NULL,
 
     FOREIGN KEY (id_fornecedor) REFERENCES  Fornecedor (id_fornecedor)

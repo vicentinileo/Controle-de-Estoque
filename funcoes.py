@@ -21,23 +21,23 @@ def opcao(op):
         
         return {
                     "status": False,
-                    "opcao": None
+                    "opcao": None,
+                    "erro": 'numero-errado'
                 }
 
     
     except ValueError:
         return {
                     "status": False,
-                  "opcao": None
+                    "opcao": None,
+                    "erro":'nao-numero'
                 }   
 
 
 
-
-
-
 #Funcionalidades produtos
-def cadastrar_produto(nome,quantidade,preco_unitario,id_fornecedor):
+def cadastrar_produto(nome,quantidade,preco_unitario,categoria,id_fornecedor):
+        
         
         try:
             conexao = sqlite3.connect('estoque.db')
@@ -46,11 +46,11 @@ def cadastrar_produto(nome,quantidade,preco_unitario,id_fornecedor):
             cursor.execute ( 
             """ 
             INSERT INTO Produto
-            (nome,quantidade,preco_unitario,id_fornecedor)
+            (nome,quantidade,preco_unitario,categoria,id_fornecedor)
             VALUES
-            (?,?,?,?)
+            (?,?,?,?,?)
             """,
-            (nome,quantidade,preco_unitario,id_fornecedor)
+            (nome,quantidade,preco_unitario,categoria,id_fornecedor)
 
             )
 
@@ -61,16 +61,57 @@ def cadastrar_produto(nome,quantidade,preco_unitario,id_fornecedor):
             return {
                  
                  "status": True,
-                 "id_produto": id_produto
+                 "id_produto": id_produto,
+                 "nome": nome
             }
 
-        except sqlite3.Error:
+        except sqlite3.Error as erro:
              
              return {
                 "status": False,
-                "id_produto": None
+                "erro": erro
                   
              } 
 
 
+def listar_produto(id_produto):
+     
+     try:
 
+        conexao = sqlite3.connect('estoque.db')
+        cursor = conexao.cursor()
+
+        cursor.execute(
+
+            """
+            SELECT * FROM Produto
+            where id = ?
+            """,
+            (id_produto,)
+        )
+
+        resultado = cursor.fetchone()
+        conexao.close
+
+        if resultado:
+            return {
+                "status": True,
+                "produto": resultado,
+                
+                }
+
+        return {
+            "status":False,
+            "erro": 'vazio'
+            }
+     
+     except sqlite3.error as erro:
+
+        return {
+
+            "status": False,
+            "erro": str(erro)
+            }
+
+
+    
