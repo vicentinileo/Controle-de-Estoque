@@ -1,22 +1,22 @@
 from funcoes import *
+from time import sleep
+from funcoes import fornecedores
+
+
+
+#sleep(0.5)
 while True:
+
+    print("=== SISTEMA DE ESTOQUE ===")
+    #sleep(1)
     menu(['Cadastrar produto',
         'Listar produtos',
-        'Consultar produto',
-    ' Atualizar produto',
+        'Atualizar produto',
         'Excluir produto',
-
-        'Cadastrar fornecedor',
-        'Listar fornecedores',
-        'Consultar fornecedor',
-        'Atualizar fornecedor',
-        'Excluir fornecedor',
-
-        'Consultar histórico de movimentações',
-        'Consultar produtos com estoque baixo',
+        'Mostrar Histórico',
         'Sair'])
 
-
+    #sleep(0.5)
     alternativa = opcao (input('Escolha -> '))
 
     if not alternativa["status"]:
@@ -36,10 +36,14 @@ while True:
             nome = input('Nome:')
             quantidade = input('Quantidade: ')
             preco = input ('Preço: ')
-            categoria = input('Categoria: ')
-            print ('1 - Samsung \n' \
-                  '2 - Logitech \n'
-                  '3 - Redragon')
+            categoria = input('Categoria: ').lower()
+
+            fornecedor = listar_fornecedores()
+
+            print("Fornecedores disponíveis:")
+
+            for id_fornecedor, loja in fornecedor:
+                print(f"{id_fornecedor} - {loja}    ")
             
             id_fornecedor = input ('Id do fornecedor: ')
             
@@ -52,4 +56,89 @@ while True:
                 print(f'{cadastro['erro']}')
 
 
-                
+        if alternativa['opcao'] == 2:
+
+           # sleep(0.5)
+            print("carregando")
+
+            print('Digite 0 se quiser listar todos.')
+
+            num = any_opcao(input('Id_produto: '))
+
+            if num['status']:
+
+                produto = listar_produto(num['valor'])
+
+                if not produto['status']:
+
+                    if produto['erro'] == 'vazio':
+
+                        print("Não há resultados para essa busca.")
+
+                    else:
+
+                        print(f"{produto['erro']}")
+
+                else:
+
+                    print(f"{produto['produto\n']}")
+
+            else:
+                print(f'{num['error']}')
+
+
+        if alternativa['opcao'] == 3:
+            id_produto = any_opcao(input('Id_produto: '))
+            if not id_produto['status']:
+                print('Id inválido')
+                continue
+            id_produto = id_produto['valor']
+
+
+            print("Digite os novos valores")
+
+            nome = input('Nome: ')
+
+            quantidade = any_opcao(input('Quantidade: '))
+
+            if not quantidade['status']:
+                print('Digite um valor válido')
+                continue
+            quantidade = quantidade['valor']
+            dinheiro = preco(input('Preco: '))
+
+            if not dinheiro:
+                print("Preço inválido")
+                continue
+
+            dinheiro= dinheiro['preco']
+            categoria = input('Categoria: ')
+
+            update = atualizar_produto(id_produto,nome,quantidade,dinheiro,categoria)
+
+            print("Atualizado com sucesso!")
+
+
+        if alternativa['opcao'] == 4:
+
+            id_produto = any_opcao(input('Id -> '))
+            if not id_produto['status']:
+                print('Produto não encontrado.')
+
+                continue
+            id_produto = id_produto['valor']
+            apagar = remover_produto(id_produto)
+
+            if not apagar['status']:
+                print('Produto não existe.')
+
+            else:
+                print('Produto apagado com sucesso!')
+
+
+        if alternativa['opcao'] == 5: 
+
+            mostrar = historico()
+            print(mostrar)
+        if alternativa['opcao']:
+            break

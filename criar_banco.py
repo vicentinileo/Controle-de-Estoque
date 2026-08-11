@@ -1,5 +1,8 @@
 import sqlite3
 
+
+
+
 conexao = sqlite3.connect('estoque.db')
 cursor = conexao.cursor()
 
@@ -14,7 +17,7 @@ CREATE TABLE Fornecedor (
     email TEXT NOT NULL UNIQUE,
     uf TEXT NOT NULL CHECK(LENGTH(uf) = 2),
     data_cadastro TEXT DEFAULT CURRENT_TIMESTAMP NOT NULL
-)
+)STRICT;
 
 """
 
@@ -35,7 +38,7 @@ CREATE TABLE Produto (
 
     FOREIGN KEY (id_fornecedor) REFERENCES  Fornecedor (id_fornecedor)
 
-)
+)STRICT
 
 """
 )
@@ -50,10 +53,12 @@ CREATE TABLE Historico_movimentacao (
     id_produto INTEGER NOT NULL,
     tipo_movimentacao TEXT NOT NULL CHECK(tipo_movimentacao in ('ENTRADA','SAIDA')),
     FOREIGN KEY (id_produto) REFERENCES Produto (id_produto)
-)
+)STRICT
 
 """
 )
 
 conexao.commit()
 conexao.close()
+
+
