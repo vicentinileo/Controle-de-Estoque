@@ -81,7 +81,7 @@ while True:
 
                 else:
 
-                    print(f"{produto['produto\n']}")
+                    print(f"{produto['produto']}")
 
             else:
                 print(f'{num['error']}')
